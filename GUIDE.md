@@ -83,12 +83,12 @@ documents are at least `Internal`.
    one if none says it), its basis and sources, its location and storage, its target and its document base.
 2. **Record it:** `/kb-setup project|reflective <title>` creates the `KB-` (`Proposed`), with its policy and
    onboarding fields, and one `KSOURCE-` per source (the criterion first, for a criterion-based one).
-3. **Name a curator:** a person holding the Knowledge Curator role in catalyst-users (which `/kb-setup` offers to
-   provision), or an `Admin`.
+3. **Name a curator:** a person holding the Knowledge Curator role, which this module declares, in catalyst-users
+   (`/kb-setup` offers to provision it).
 
 Who may create what: on kernel `0.124.0` or later, only a person whose role holds `cmd:kb-setup` creates a `KB-`, and
-only one holding `cmd:kb-build` creates a `KBUILD-`: the Knowledge Curator, or an `Admin` (`cmd:*`). The Knowledge
-Curator role must hold both grants in the provider. A role holding `/create` alone, as another module's roles may,
+only one holding `cmd:kb-build` creates a `KBUILD-`: the Knowledge Curator, or someone holding every grant (`cmd:*`).
+The Knowledge Curator role must hold both grants in the provider. A role holding `/create` alone
 creates neither (`created_by_exclusive`, migration `0.124.0`). Anyone may still record a source (`KSOURCE-`).
 4. **Create the repository** (below), with `KB.md` naming the `KB-` ID. Write the Scope and the Structure: the
    knowledge base is `Established`.
@@ -123,12 +123,11 @@ part; none is added without the owner's assent.
   |---|---|---|---|
   | Planned | Built | Knowledge Curator | |
   | Built | Published | Knowledge Curator | Classification at most Internal |
-  | Built | Published | Admin | |
+  | Built | Published | Knowledge Curator | After the gate below |
   | Published | Superseded | Knowledge Curator | |
   | * | Withdrawn | Knowledge Curator | |
 
-  A curator publishes a public or internal build; a confidential or restricted one is published by an `Admin`, after
-  the gate below. Catalyst refuses any other move, and `--force` does not pass it.
+  A curator publishes a public or internal build; a confidential or restricted one only after the gate below. Catalyst refuses any other move, and `--force` does not pass it.
 - **A gate on sensitive builds**, in `IAM/gates.json`:
 
   ```json
@@ -138,7 +137,7 @@ part; none is added without the owner's assent.
 
   Two curators approve the build's exact version, neither its author (L4).
 - **A workflow governing knowledge bases** (optional): `Governs: KB`, its moves `Proposed → Established →
-  Active → Frozen → Retired` each by a `Knowledge Curator`, `Retired` by an `Admin`.
+  Active → Frozen → Retired` each by a `Knowledge Curator`.
 
 ## The repository
 

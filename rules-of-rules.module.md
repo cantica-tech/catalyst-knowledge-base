@@ -68,8 +68,9 @@ refreshed and rebuilt when one of them is released.
 
 ## 6. `rr-KB-006` A curator decides what goes in, at what classification
 
-Importing, classifying and building are a `Knowledge Curator`'s or an
-`Admin`'s; anyone may refresh pointers and audit. An agent proposes a
+Importing, classifying and building are a `Knowledge Curator`'s, the role
+this module declares, or need every grant (`cmd:*`); anyone may refresh
+pointers and audit. An agent proposes a
 classification and never lowers one on its own (L4).
 
 ## 7. `rr-KB-007` A knowledge base's builds move as its workflow says
