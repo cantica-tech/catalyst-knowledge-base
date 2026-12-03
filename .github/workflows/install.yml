@@ -49,3 +49,12 @@ jobs:
             --module knowledge-base --module-dir "$GITHUB_WORKSPACE" --user CI --git-username catalyst-ci \
             --agent claude-code --no-runtime
           python3 "$RUNNER_TEMP/catalyst.pyz" check
+      - name: Role-ownership audit (fw-IDENTITY-000020)
+        # its own roles only, no kernel or other module role named; a released kernel before 0.130.0 has no audit
+        run: |
+          set -euo pipefail
+          if python3 "$RUNNER_TEMP/catalyst.pyz" module audit --help >/dev/null 2>&1; then
+            python3 "$RUNNER_TEMP/catalyst.pyz" module audit "$GITHUB_WORKSPACE" --kernel "$RUNNER_TEMP/kernel"
+          else
+            echo "the latest released kernel predates catalyst module audit (0.130.0): not audited"
+          fi

@@ -41,11 +41,11 @@ higher of its own mark and its knowledge base's `Classification`; an unmarked
 one takes the knowledge base's `Default classification` first (`rr-KB-002`).
 Never lower a mark to fit a build or a backend: leave the document out.
 
-Only a `Knowledge Curator` or an `Admin` runs `/kb-setup`, `/kb-import`,
+Only a `Knowledge Curator`, or someone holding every grant (`cmd:*`), runs `/kb-setup`, `/kb-import`,
 `/kb-classify` and `/kb-build`; anyone may run `/kb-refresh` and `/kb-audit`
 (`rr-KB-006`). On kernel `0.124.0` or later catalyst enforces it for creation:
 a `KB-` is created only with the `cmd:kb-setup` grant and a `KBUILD-` only
-with `cmd:kb-build` (or an Admin's `cmd:*`); `cmd:create` creates neither
+with `cmd:kb-build` (or `cmd:*`); `cmd:create` creates neither
 (`created_by_exclusive`).
 
 When the user enters `/kb-setup <kind> <title>`, onboard it (`GUIDE.md`, "Onboarding"). Onboarding always
@@ -85,12 +85,12 @@ happens, whether this module is alone or beside others; every choice is the user
    criterion-based one (`Location` `criterion:<the project's name>`,
    `Kind` `Criterion`, `Visibility` `Private` unless its repository is
    public).
-7. **Its curator.** People and roles are catalyst-users' (kernel 0.106.0): if
-   its provider has no Knowledge Curator role, offer its admin to add one
-   (`catalyst-users roles provision <a roles document naming Knowledge Curator
-   and the commands /kb-setup, /kb-import, /kb-classify, /kb-build,
-   /kb-refresh, /kb-audit, /create, /status, /journal>`) and to put the
-   curator in it — each only with the user's assent; `catalyst identity
+7. **Its curator.** People and roles are catalyst-users' (kernel 0.106.0).
+   This module declares the Knowledge Curator role (`roles` in
+   `module.yaml`): if its provider does not have it yet, offer its admin to
+   provision it (`catalyst role document > roles.json`, then
+   `catalyst-users roles provision roles.json`) and to put the curator in it
+   — each only with the user's assent; `catalyst identity
    whoami` shows the result.
 8. Create the repository as `GUIDE.md` lays it out (`KB.md`, `docs/`,
    `pointers/`, `builds/`), with `KB.md` naming the `KB-` ID, its

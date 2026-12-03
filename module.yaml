@@ -1,13 +1,13 @@
 id: knowledge-base
 name: Knowledge Base Module
-version: 0.8.0
+version: 0.9.0
 description: A process module with one purpose, building and maintaining knowledge bases — a project's, from any information outside catalyst, or a reflective one of the Cantica ecosystem — as a classified markdown repository with fresh pointers and versioned builds any model can read (organized markdown folders or vector databases); alone in a criterion or beside any other module.
 grounding_type: rule
 format: 3
 
 # The module's own meta-rules and invariants: rr-KB-NNN and INV-KB-n.
 namespace: KB
-kernel_version: ">=0.107.0"
+kernel_version: ">=0.130.0"
 
 # Ceremony tiers (rr-META-006): a chore needs no artifact; establishing or
 # changing a knowledge base is a KB; producing a vector database is a KBUILD.
@@ -245,6 +245,14 @@ commands:
     argument_hint: "<KB-id> [<ceiling>]"
   - name: kb-audit
     description: Report a knowledge base's unmarked, stale and over-classified content, and its builds
+
+# The role this module declares and owns (fw-IDENTITY-000020, kernel >=0.130.0): it grants only this module's
+# commands; `catalyst role document` composes it with the kernel's roles for the provider (rr-KB-006).
+roles:
+  - id: knowledge-curator
+    name: Knowledge Curator
+    actions: ["decide what goes into a knowledge base, at what classification", "/kb-setup", "/kb-import", "/kb-classify", "/kb-build", "/kb-refresh", "/kb-audit"]
+    reconciliation: propose
 
 contributions:
   rules_of_rules: rules-of-rules.module.md
