@@ -1,6 +1,6 @@
 id: knowledge-base
 name: Knowledge Base Module
-version: 0.9.0
+version: 0.10.0
 description: A process module with one purpose, building and maintaining knowledge bases — a project's, from any information outside catalyst, or a reflective one of the Cantica ecosystem — as a classified markdown repository with fresh pointers and versioned builds any model can read (organized markdown folders or vector databases); alone in a criterion or beside any other module.
 grounding_type: rule
 format: 3
@@ -79,6 +79,9 @@ entities:
         kind: enum
         values: [Folders, Vector database]
         hint: "what its builds produce: `Folders` (organized markdown documents) / `Vector database` (chunks and vectors) — both readable by any model (`rr-KB-009`)"
+      Search weights:
+        kind: text
+        hint: "optional: entity types whose passages rank lower in a search of its builds, as comma-separated `<PREFIX> <weight>` pairs, each weight from 0 to 1, e.g. `FR 0.7, STEP 0.7, TEST 0.7`; none means every type weighs 1 (`kbm-MODEL-000003`); a malformed value is refused when a build is made"
       Sources:
         kind: ref-list
         to: KSOURCE
