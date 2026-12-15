@@ -63,6 +63,12 @@ Every knowledge base is onboarded before its first build, whether KBM is alone o
 
 The `KB-` record keeps what onboarding decided: `Basis`, `Document base` and `Target`.
 
+A vector database may also name, in `Search weights`, entity types whose passages a search should rank lower, each
+with a weight from 0 to 1: for example `FR 0.7, STEP 0.7, TEST 0.7`, when the records derived from a requirement or a
+rule repeat its wording and push it down the results (`kbm-MODEL-000003`). The curator names them, never the module:
+it knows no other module's types. Leave it empty and every type weighs 1. Change it only once the knowledge base's
+evaluation set has measured the change.
+
 Each source is a `KSOURCE-` with its `Kind` and its `Visibility`:
 
 | Kind | What it is | `Location` |
@@ -248,6 +254,7 @@ SHA-256) added; pointers become documents holding their summary and `url`.
                   "normalized": true, "distance": "cosine", "input": "context",
                   "document_prefix": "search_document: ", "query_prefix": "search_query: "},
     "chunking": {"max_tokens": 512, "overlap": 64, "by": "heading"},
+    "search": {"weights": {"FR": 0.7, "STEP": 0.7, "TEST": 0.7}},
     "incremental": {"previous": "1.1.0", "reused": 3080, "embedded": 40},
     "counts": {"documents": 412, "pointers": 57, "chunks": 3120, "left_out": 9},
     "files": {"chunks.jsonl": "sha256:…", "vectors.parquet": "sha256:…"},
@@ -262,7 +269,9 @@ SHA-256) added; pointers become documents holding their summary and `url`.
   its `heading` (when it has one), a blank line and its `text`. `document_prefix` came before that, and a question is
   embedded with `query_prefix` before it, as some models expect. A manifest without them means `text` and no
   prefixes. `incremental`, when present, names the previous build whose vectors were reused for unchanged chunks, and
-  counts the reused and the newly embedded ones.
+  counts the reused and the newly embedded ones. `search.weights`, when present, are the knowledge base's `Search
+weights` the build was made with: a search multiplies a passage's score by its entity type's weight, and a type it
+does not name weighs 1. A manifest without them means no weights.
 
 - **`chunks.jsonl`**: one line per chunk: `{"id", "path", "title", "heading", "text", "classification", "source",
   "url"}`, `url` for a pointer's chunk.

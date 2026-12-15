@@ -168,8 +168,10 @@ When the user enters `/kb-build <KB-id> [<ceiling>]`:
    `Folders` target embeds nothing.
 4. Write the build as `GUIDE.md` lays it out for its target ("A build"), with
    its manifest (format version, version, classification — the highest
-   effective classification it contains — and the repository's commit) and
+   effective classification it contains — the repository's commit and, for
+   a vector database, the knowledge base's `Search weights`, if any) and
    its `README.md`: readable by any model, without catalyst (`rr-KB-009`).
+   A malformed `Search weights` stops the build: say which pair.
 5. Record it: `catalyst new KBUILD --title "<KB title> <version>"
    --field "Knowledge base=<KB-id>" --field Version=<version>
    --field Target=<Folders|Vector database>
