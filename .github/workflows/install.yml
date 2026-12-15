@@ -47,7 +47,7 @@ jobs:
           cd "$proj"
           python3 "$RUNNER_TEMP/catalyst.pyz" init --kernel "$RUNNER_TEMP/kernel" --name ci \
             --module knowledge-base --module-dir "$GITHUB_WORKSPACE" --user CI --git-username catalyst-ci \
-            --agent claude-code --no-runtime
+            --agent claude-code --no-runtime --yes  # init proposes and exits 3 without it (kernel 0.133.0+)
           python3 "$RUNNER_TEMP/catalyst.pyz" check
       - name: Role-ownership audit (fw-IDENTITY-000020)
         # its own roles only, no kernel or other module role named; a released kernel before 0.130.0 has no audit
