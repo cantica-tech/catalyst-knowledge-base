@@ -171,6 +171,8 @@ When the user enters `/kb-build <KB-id> [<ceiling>]`:
    effective classification it contains — the repository's commit and, for
    a vector database, the knowledge base's `Search weights`, if any) and
    its `README.md`: readable by any model, without catalyst (`rr-KB-009`).
+   A vector database may also carry its documents' title vectors
+   (`titles.parquet`, optional), which its manifest then names.
    A malformed `Search weights` stops the build: say which pair.
 5. Record it: `catalyst new KBUILD --title "<KB title> <version>"
    --field "Knowledge base=<KB-id>" --field Version=<version>

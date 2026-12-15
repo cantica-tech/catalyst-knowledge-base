@@ -235,6 +235,7 @@ SHA-256) added; pointers become documents holding their summary and `url`.
 ├── README.md          what it is, its embedding model, how to load it (any vector store, any language)
 ├── chunks.jsonl
 ├── vectors.parquet
+├── titles.parquet     optional: a vector per document title
 └── docs/              the documents the chunks came from, as for Folders
 ```
 
@@ -255,9 +256,10 @@ SHA-256) added; pointers become documents holding their summary and `url`.
                   "document_prefix": "search_document: ", "query_prefix": "search_query: "},
     "chunking": {"max_tokens": 512, "overlap": 64, "by": "heading"},
     "search": {"weights": {"FR": 0.7, "STEP": 0.7, "TEST": 0.7}},
+    "titles": {"input": "title"},
     "incremental": {"previous": "1.1.0", "reused": 3080, "embedded": 40},
     "counts": {"documents": 412, "pointers": 57, "chunks": 3120, "left_out": 9},
-    "files": {"chunks.jsonl": "sha256:…", "vectors.parquet": "sha256:…"},
+    "files": {"chunks.jsonl": "sha256:…", "vectors.parquet": "sha256:…", "titles.parquet": "sha256:…"},
     "built": "2026-10-22T10:00:00Z"
   }
   ```
@@ -270,8 +272,10 @@ SHA-256) added; pointers become documents holding their summary and `url`.
   embedded with `query_prefix` before it, as some models expect. A manifest without them means `text` and no
   prefixes. `incremental`, when present, names the previous build whose vectors were reused for unchanged chunks, and
   counts the reused and the newly embedded ones. `search.weights`, when present, are the knowledge base's `Search
-weights` the build was made with: a search multiplies a passage's score by its entity type's weight, and a type it
-does not name weighs 1. A manifest without them means no weights.
+  weights` the build was made with: a search multiplies a passage's score by its entity type's weight, and a type it
+  does not name weighs 1. A manifest without them means no weights. `titles`, when present, says the build carries
+  `titles.parquet` and what each title was embedded as: `input` `title`, the document's title alone, with
+  `document_prefix` before it. A manifest without it means no title vectors (`kbm-OUTPUT-000002-I3JORbi9`).
 
 - **`chunks.jsonl`**: one line per chunk: `{"id", "path", "title", "heading", "text", "classification", "source",
   "url"}`, `url` for a pointer's chunk.
@@ -279,6 +283,10 @@ does not name weighs 1. A manifest without them means no weights.
   `dimensions`), in `chunks.jsonl`'s order. A consumer queries with the same embedding model, or re-embeds the chunks
   (or the documents) with its own. A vector store (FAISS, LanceDB, pgvector, Chroma) loads them directly; one built
   from them is a convenience, never the only copy.
+- **`titles.parquet`** (optional): one row per document that has a chunk in `chunks.jsonl`: `path` and `vector`, the
+  vector of its title, embedded with the build's one model as the manifest's `titles` says, in the order of each
+  document's first chunk. It lets a search rank documents by what their titles say. A build without it is complete,
+  and a consumer that does not know it reads the build as before.
 
 ### Where builds are kept
 
