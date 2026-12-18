@@ -1,2 +1,3 @@
 # Module releases live in the distribution repository (cantica-tech/cantica-tech), never here.
 catalyst/
+.DS_Store
