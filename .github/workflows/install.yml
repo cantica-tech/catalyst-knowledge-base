@@ -1,6 +1,7 @@
 # The module installs on the latest released kernel: a scratch project is given a deployment of the released
 # `catalyst.pyz` and kernel (cantica-tech/cantica-tech, catalyst/kernel/v<latest>/) with this checkout as its only
-# module, and `catalyst check` must pass on it.
+# module, and `catalyst check` must pass on it. The module's tests (tests/) then run against that kernel, and against
+# kernel 0.121.0 for the one that needs a kernel before 0.122.0.
 name: Install
 
 on:
@@ -10,6 +11,10 @@ on:
 
 permissions:
   contents: read
+
+env:
+  UV_VERSION: "0.11.26"
+  OLD_KERNEL: "0.121.0"  # the last kernel before 0.122.0 (created_by): tests/test_install.py
 
 jobs:
   install:
@@ -58,3 +63,19 @@ jobs:
           else
             echo "the latest released kernel predates catalyst module audit (0.130.0): not audited"
           fi
+      - name: Fetch kernel ${{ env.OLD_KERNEL }}
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/cantica-tech/cantica-tech/main/catalyst/kernel/v$OLD_KERNEL"
+          mkdir -p "$RUNNER_TEMP/old/kernel"
+          curl -fsSL -o "$RUNNER_TEMP/old/catalyst.pyz" "$base/catalyst.pyz"
+          curl -fsSL -o "$RUNNER_TEMP/old/kernel.zip" "$base/kernel-v$OLD_KERNEL.zip"
+          unzip -q "$RUNNER_TEMP/old/kernel.zip" -d "$RUNNER_TEMP/old/kernel"
+      - name: The module's tests
+        # the install tests need these kernels; CATALYST_KBM_REQUIRE_INSTALL makes a missing one a failure, not a skip
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet "uv==${UV_VERSION}"
+          CATALYST_PYZ="$RUNNER_TEMP/catalyst.pyz" CATALYST_KERNEL="$RUNNER_TEMP/kernel" \
+            CATALYST_OLD_PYZ="$RUNNER_TEMP/old/catalyst.pyz" CATALYST_OLD_KERNEL="$RUNNER_TEMP/old/kernel" \
+            CATALYST_KBM_REQUIRE_INSTALL=1 uvx --with pyyaml==6.0.5 pytest@9.2.0 -q tests
