@@ -156,7 +156,8 @@ RULE = "br-DOCS-000001"
 
 
 def add_rule(deployment: Deployment) -> str:
-    """A domain and one rule, written by hand as `/rule create` does, so a knowledge base has a rule to serve."""
+    """A domain and one rule, written by hand and journaled as `/rule create` does, so a knowledge base has a rule to
+    serve."""
     rules = deployment.criterion / "rules"
     (rules / "domains" / "DOCS-docs.md").write_text(
         "# `DOCS` — Docs\n\n**Document:** ci-rules.md\n**Name:** What the knowledge base makes known\n"
@@ -176,5 +177,15 @@ def add_rule(deployment: Deployment) -> str:
         "- **Status**: ❌ not yet implemented\n- **Strength**: must\n\nThe project's documents are made known."
     )
     doc.write_text(text.replace("*(no rules yet)*", heading, 1), encoding="utf-8")
+    # `init` journals every file it installs since kernel 0.140.0, so `check` asks who changed these by hand
+    journaled = deployment.run(
+        "journal", "append", "--command", "/rule", "--action", "create", "--artifact", rule, "--tier", "chore",
+        "--intent", "a domain and its rule, for the tests",
+        "--file", str(rules / "domains" / "DOCS-docs.md"),
+        "--file", str(rules / "domains" / "domains.md"),
+        "--file", str(doc),
+    )  # fmt: skip
+    if journaled.returncode != 0:
+        pytest.fail(f"the rule was not journaled: {journaled.stdout}{journaled.stderr}")
     deployment.rule = rule
     return rule
