@@ -30,12 +30,10 @@ what its knowledge base allows.
 **Alone or beside any module** (KB-L2): the knowledge base module (KBM) is a criterion's only module, or sits beside
 any other, so knowledge bases are built off any project. Install it with `catalyst module install <this repository>`
 beside the module that already governs a project, or with `catalyst init --module knowledge-base` as a criterion's
-only module. It needs kernel 0.107.0 or later: its guards hold field conditions, its sources fall due, its builds can
-be governed by a workflow and a conditional gate, and a module's own catalyst project file never ships. It is
-catalyst's second production module, the proof in catalyst's CI that the kernel names no module type. On kernel
-0.124.0 or later only the Knowledge Curator (`cmd:kb-setup`, `cmd:kb-build`), the role this module declares, or
-someone holding every grant (`cmd:*`) creates a knowledge base or a build; an older kernel lets any `/create` holder do
-it.
+only module. It needs kernel 0.130.0 or later, the first to read the role a module declares. It is catalyst's second
+production module, the proof in catalyst's CI that the kernel names no module type. Only the Knowledge Curator
+(`cmd:kb-setup`, `cmd:kb-build`), the role this module declares, or someone holding every grant (`cmd:*`) creates a
+knowledge base or a build.
 
 **Branches.** Work lands on `development` (the default branch), where CI runs on every push; `main` takes it by a
 pull request from `development`, and each release is tagged on `main`.
