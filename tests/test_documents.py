@@ -177,11 +177,11 @@ def test_kb_setup_and_kb_import_set_and_use_kind_and_visibility() -> None:
 
 
 def test_the_readme_and_guide_say_who_may_create_a_knowledge_base_and_a_build() -> None:
-    """FR-000016: the README and the guide say that on kernel 0.124.0 or later only the Knowledge Curator
-    (`cmd:kb-setup`, `cmd:kb-build`) or someone holding every grant creates a knowledge base or a build."""
+    """FR-000016: the README and the guide say that only the Knowledge Curator (`cmd:kb-setup`, `cmd:kb-build`) or
+    someone holding every grant creates a knowledge base or a build."""
     readme = flat(read("README.md"))
-    assert "On kernel 0.124.0 or later only the Knowledge Curator (`cmd:kb-setup`, `cmd:kb-build`)" in readme
-    assert "creates a knowledge base or a build" in readme
+    assert "Only the Knowledge Curator (`cmd:kb-setup`, `cmd:kb-build`)" in readme
+    assert "or someone holding every grant (`cmd:*`) creates a knowledge base or a build." in readme
     guide = flat(section(GUIDE, "Establishing a knowledge base"))
     assert "Who may create what: on kernel `0.124.0` or later" in guide
     assert "holds `cmd:kb-setup` creates a `KB-`" in guide and "holding `cmd:kb-build` creates a `KBUILD-`" in guide
